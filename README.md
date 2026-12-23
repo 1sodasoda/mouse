@@ -26,28 +26,28 @@ This project developed through short weekly experiments. The linked reports keep
 
 ### Week 0: Starting from gaming and aim
 
-I started with the rapid-trigger idea and then thought about other sources of error in aim. I wrote that arm movement seems to have multiple pivots, and that even moving only the forearm or wrist can make the mouse position move like a circle. Read the original [Week 0 initial thoughts](http://docs/week0/initial_thoughts.md).
+I started with the rapid-trigger idea and then thought about other sources of error in aim. I wrote that arm movement seems to have multiple pivots, and that even moving only the forearm or wrist can make the mouse position move like a circle. Read the original [Week 0 initial thoughts](docs/week0/initial_thoughts.md).
 
 ### Week 1: Building the first logger
 
-The logger and grapher were primitive, but the data itself was cleaner than I expected and did not have many stutters. The timestamps suggested that `on_move` happened about every 0.001 seconds. The circle test looked much more shaky than flicks, though. I wondered whether slower movement requires more filtering, or whether the many direction changes in a circle caused it. Read [Week 1 observations](http://docs/week1/observations.md).
+The logger and grapher were primitive, but the data itself was cleaner than I expected and did not have many stutters. The timestamps suggested that `on_move` happened about every 0.001 seconds. The circle test looked much more shaky than flicks, though. I wondered whether slower movement requires more filtering, or whether the many direction changes in a circle caused it. Read [Week 1 observations](docs/week1/observations.md).
 
 ### Week 2: Deciding to rebuild the logger
 
-After the first tests, I decided to make a dedicated logger. That decision led to the filter, Kalman, and machine-learning experiments in the following week. Read [Week 2 dedicated logger notes](http://docs/week2/dedicated_logger.md).
+After the first tests, I decided to make a dedicated logger. That decision led to the filter, Kalman, and machine-learning experiments in the following week. Read [Week 2 dedicated logger notes](docs/week2/dedicated_logger.md).
 
 ### Week 3: Testing filters, Kalman models, and regression
 
-I added filters, two Kalman variants, and linear regression and random forest experiments. I found that the original Kalman filter undershot sharp turns, so I retuned it. The ML models could reconstruct a recorded path in some settings, but that was not actually predicting mouse movement. Read the full [Week 3 report](http://docs/week3/2026-08-09.md).
+I added filters, two Kalman variants, and linear regression and random forest experiments. I found that the original Kalman filter undershot sharp turns, so I retuned it. The ML models could reconstruct a recorded path in some settings, but that was not actually predicting mouse movement. Read the full [Week 3 report](docs/week3/2026-08-09.md).
 
 ### Week 4: Learning AI and temporal models
 
-This stage is still planned. I will learn the difference between AI, machine learning, and deep learning; set up PyTorch; try MNIST and regression examples; and investigate how a sequence model uses recent history. The goal is to design an honest next-step mouse prediction experiment, not just run a more advanced model. Read the [Week 4 learning and experiment plan](http://docs/week4/2026-08-16.md).
+I learned the difference between AI, machine learning, and deep learning, set up PyTorch, and ran the MNIST and polynomial regression tutorials. After this, I built the honest version of the experiment, which splits the data by recording, predicts the displacement 20 ms ahead from the last 80 ms of movement, and compares the result against simple baselines. A small GRU beat constant velocity on every split I tried, by about 24% on mean error. However, most of the work was not the model itself. Instead, most of it was fixing the data, such as mixed polling rates, gaps from pauses, and thousands of recordings where the cursor was just sitting still. Since the dataset was almost all free movement, I also tried recording more line, circle, and zigzag takes. However, the idle split cut each line stroke into its own tiny file, and most of my older guided takes turned out to be too short to use. Since guided recording is slow, I decided to record free movement while playing instead, and label it automatically by the shape of the path. Read the [Week 4 report](docs/week4/2026-10-18new.md).
 
 ## Project Guide
 
-- [Study notes and technical write-ups](http://docs/README.md) — the weekly reports, filtering investigation, Kalman retuning, and ML analysis.  
-- [Experiment results](http://results/README.md) — comparison summary and raw CSV tables.  
+- [Study notes and technical write-ups](docs/README.md) — the weekly reports, filtering investigation, Kalman retuning, and ML analysis.  
+- [Experiment results](results/README.md) — comparison summary and raw CSV tables.  
 - `data/raw/` — recorded mouse trajectories.  
 - `src/` — logger, filters, Kalman models, ML models, and analysis tools.
 
